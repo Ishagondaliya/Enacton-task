@@ -1,6 +1,6 @@
 ﻿"use client";
 import React, { useState, useEffect, useCallback, useMemo } from "react";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useSearchParams } from "next/navigation";
 import { usePagination } from "@/hooks/usePagination";
 import { SortDirection, SortState, sortOptions } from "@/types/sorting";
 import { SpaceXLaunch } from "@/types/launches";
@@ -9,13 +9,11 @@ import Pagination from "../form/pagination/Pagination";
 import CardRender from "../ui/cardRender/CardRender";
 
 const HomePage = ({ launches }: { launches: SpaceXLaunch[] }) => {
-	const searchParams = useSearchParams();
-	const router = useRouter();
-	const [searchTerm, setSearchTerm] = useState(
-		searchParams.get("search") || ""
-	);
+	const [searchTerm, setSearchTerm] = useState("");
 	const [filteredLaunches, setFilteredLaunches] =
 		useState<SpaceXLaunch[]>(launches);
+	const searchParams = useSearchParams();
+
 	const {
 		currentPage,
 		totalPages,
@@ -28,7 +26,7 @@ const HomePage = ({ launches }: { launches: SpaceXLaunch[] }) => {
 		totalItems: filteredLaunches.length,
 		itemsPerPage: 12,
 	});
-	console.log("rendering homepage with launches:");
+
 	const processLaunches = useCallback(
 		(launchData: SpaceXLaunch[], searchQuery: string) => {
 			let processed = [...launchData];
@@ -63,13 +61,6 @@ const HomePage = ({ launches }: { launches: SpaceXLaunch[] }) => {
 		}),
 		[searchParams]
 	);
-	const xyz = useMemo(() => {
-		return {};
-	}, []);
-
-	useEffect(() => {
-		console.log("xyz is here--------", xyz);
-	}, [xyz]);
 
 	useEffect(() => {
 		const processed = processLaunches(launches, searchTerm);
@@ -81,16 +72,7 @@ const HomePage = ({ launches }: { launches: SpaceXLaunch[] }) => {
 		<div className="min-h-screen flex flex-col bg-gray-50">
 			<HeaderAction
 				searchTerm={searchTerm}
-				onSearchChange={(value) => {
-					setSearchTerm(value);
-					const params = new URLSearchParams(searchParams.toString());
-					if (value) {
-						params.set("search", value);
-					} else {
-						params.delete("search");
-					}
-					router.push(`?${params.toString()}`);
-				}}
+				onSearchChange={setSearchTerm}
 				sortOptions={sortOptions}
 				sortState={sortState}
 			/>

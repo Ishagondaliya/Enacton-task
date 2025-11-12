@@ -3,12 +3,9 @@ import fetchApi from "./fetchInterceptor";
 const getAllLaunches = async (searchParams: Record<string, string>) => {
     try {
         const stringParams: Record<string, string> = {};
-        console.log('if(searchParams!=)', searchParams);
-        if (searchParams!==null&& searchParams!==undefined) {
-            Object?.entries(searchParams).forEach(([key, value]) => {
+        Object.entries(searchParams).forEach(([key, value]) => {
             stringParams[key] = String(value);
         });
-        }
         const queryString = new URLSearchParams(stringParams).toString();
         const url = `/launches${queryString.length > 0 ? `?${queryString}` : ""}`;
         const data = await fetchApi(url);

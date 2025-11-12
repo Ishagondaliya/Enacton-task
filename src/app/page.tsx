@@ -1,18 +1,15 @@
 import HomePage from "@/components/pageWrapper/HomePage";
-import TestComponent from "@/components/ui/test/Test";
 import { getAllLaunches } from "@/services/launchesService";
 
 export default async function Home({
 	searchParams,
 }: {
-	searchParams?: Promise<Record<string, string>> | null;
+	searchParams?: Record<string, string>;
 }) {
-	const data = await searchParams;
-	const allLaunches = await getAllLaunches(data ?? {});
+	const allLaunches = await getAllLaunches(searchParams ?? {});
 	return (
 		<div className="">
-			<TestComponent />
-			{/* <HomePage launches={allLaunches} /> */}
+			<HomePage launches={allLaunches} />
 		</div>
 	);
 }
